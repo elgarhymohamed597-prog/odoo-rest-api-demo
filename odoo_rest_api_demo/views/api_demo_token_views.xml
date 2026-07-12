@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view -->
+    <record id="view_api_demo_token_tree" model="ir.ui.view">
+        <field name="name">api.demo.token.list</field>
+        <field name="model">api.demo.token</field>
+        <field name="arch" type="xml">
+            <list string="API Tokens" sample="1">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="token" password="True"/>
+                <field name="last_used_at"/>
+                <field name="active"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_api_demo_token_form" model="ir.ui.view">
+        <field name="name">api.demo.token.form</field>
+        <field name="model">api.demo.token</field>
+        <field name="arch" type="xml">
+            <form string="API Token">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Mobile App — Admin"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Token">
+                            <field name="token" password="True"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Ownership">
+                            <field name="user_id"/>
+                            <field name="last_used_at"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert">
+                        Treat Bearer tokens like passwords. Do not share them in public channels.
+                        Revoke a token by archiving it (Active = False).
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="view_api_demo_token_search" model="ir.ui.view">
+        <field name="name">api.demo.token.search</field>
+        <field name="model">api.demo.token</field>
+        <field name="arch" type="xml">
+            <search string="Search API Tokens">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="token"/>
+                <filter string="Active" name="filter_active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="filter_inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="User" name="groupby_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_api_demo_token" model="ir.actions.act_window">
+        <field name="name">API Tokens</field>
+        <field name="res_model">api.demo.token</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_api_demo_token_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No API tokens yet
+            </p>
+            <p>
+                Tokens are created automatically when a client calls
+                <code>POST /api/v1/auth/login</code>.
+                You can also create them manually here.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu: Settings → Technical → REST API Demo -->
+    <menuitem
+        id="menu_api_demo_root"
+        name="REST API Demo"
+        parent="base.menu_custom"
+        sequence="90"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_api_demo_token"
+        name="API Tokens"
+        parent="menu_api_demo_root"
+        action="action_api_demo_token"
+        sequence="10"
+        groups="base.group_system"
+    />
+</odoo>

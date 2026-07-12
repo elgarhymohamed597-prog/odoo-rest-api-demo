@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "a8f3c2e1-9d4b-4f6a-8c1e-odoo-rest-api-demo",
+    "name": "Odoo REST API Demo",
+    "description": "Collection for odoo_rest_api_demo (Odoo Community 18).\n\n1. Set `base_url` and `db`.\n2. Run **Auth / Login** — the `token` variable is set automatically.\n3. Run the authenticated requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8069"
+    },
+    {
+      "key": "db",
+      "value": "odoo18"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "partner_id",
+      "value": "7"
+    },
+    {
+      "key": "product_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test('success === true', function () {",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "if (body.success && body.data && body.data.token) {",
+                  "    pm.collectionVariables.set('token', body.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login?db={{db}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"],
+              "query": [
+                {
+                  "key": "db",
+                  "value": "{{db}}"
+                }
+              ]
+            },
+            "description": "Authenticate and store the Bearer token in the collection variable `token`."
+          }
+        },
+        {
+          "name": "Login — missing fields (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login?db={{db}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"],
+              "query": [
+                {
+                  "key": "db",
+                  "value": "{{db}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products?db={{db}}&limit=20&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "limit", "value": "20"},
+                {"key": "offset", "value": "0"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products?db={{db}}&search=desk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "search", "value": "desk"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "List products — no token (expect 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products?db={{db}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products"],
+              "query": [
+                {"key": "db", "value": "{{db}}"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "List customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customers?db={{db}}&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customers"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "limit", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customers?db={{db}}&search=azure",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customers"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "search", "value": "azure"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "List orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/orders?db={{db}}&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "orders"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "limit", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "List orders by state",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/orders?db={{db}}&state=draft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "orders"],
+              "query": [
+                {"key": "db", "value": "{{db}}"},
+                {"key": "state", "value": "draft"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"partner_id\": {{partner_id}},\n  \"order_lines\": [\n    {\n      \"product_id\": {{product_id}},\n      \"product_uom_qty\": 2,\n      \"price_unit\": 100.0\n    }\n  ],\n  \"note\": \"Created via Postman — odoo_rest_api_demo\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/orders?db={{db}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "orders"],
+              "query": [
+                {"key": "db", "value": "{{db}}"}
+              ]
+            },
+            "description": "Update collection variables `partner_id` and `product_id` to valid IDs from your database."
+          }
+        }
+      ]
+    }
+  ]
+}
