@@ -22,7 +22,7 @@ class ApiDemoToken(models.Model):
     """Bearer token used to authenticate REST API requests."""
 
     _name = "api.demo.token"
-    _description = "API Demo Bearer Token"
+    _description = "API Bearer Token"
     _order = "create_date desc"
     _rec_name = "name"
 

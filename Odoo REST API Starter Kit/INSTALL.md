@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide covers installing **odoo_rest_api_demo** on **Odoo Community 18**.
+This guide covers installing **odoo_rest_api_starter** on **Odoo Community 18**.
 
 ## Requirements
 
@@ -13,8 +13,9 @@ This guide covers installing **odoo_rest_api_demo** on **Odoo Community 18**.
 
 ## 1. Place the module
 
-Copy (or clone) the `odoo_rest_api_demo` folder into an addons directory that is
-listed in your Odoo configuration:
+Clone or copy this repository into an addons directory listed in your Odoo
+configuration. The folder **must** be named `odoo_rest_api_starter` (Odoo uses
+the directory name as the technical module name):
 
 ```ini
 [options]
@@ -25,7 +26,7 @@ Example layout:
 
 ```text
 custom/addons/
-└── odoo_rest_api_demo/
+└── odoo_rest_api_starter/
     ├── __manifest__.py
     ├── controllers/
     ├── models/
@@ -41,28 +42,44 @@ custom/addons/
 
 ## 3. Install the module
 
-1. Remove the “Apps” filter if needed and search for **Odoo REST API Demo**.
+1. Remove the “Apps” filter if needed and search for **Odoo REST API Starter Kit**.
 2. Click **Install**.
 
 Or install from the command line:
 
 ```bash
-./odoo-bin -c /path/to/odoo.conf -d YOUR_DATABASE -i odoo_rest_api_demo --stop-after-init
+./odoo-bin -c /path/to/odoo.conf -d YOUR_DATABASE -i odoo_rest_api_starter --stop-after-init
 ```
 
 ## 4. Verify installation
 
-1. Open **Settings → Technical → REST API Demo → API Tokens**.
+1. Open **Settings → Technical → REST API Starter → API Tokens**.
 2. Confirm the list view loads (empty until the first login).
 3. Call the login endpoint (see below).
 
+### Multi-database header (recommended)
+
+When several databases exist, send the database name in a header on every API call:
+
+```http
+X-Odoo-Database: YOUR_DATABASE
+```
+
+Add the module to `server_wide_modules` so the header works immediately after
+server start (without waiting for another request to load the addon):
+
+```ini
+server_wide_modules = base,web,odoo_rest_api_demo
+```
+
+If you renamed the folder to `odoo_rest_api_starter`, use that technical name instead.
+
 ### Smoke-test login
 
-When several databases exist, pass `db` as a query parameter:
-
 ```bash
-curl -X POST "http://localhost:8069/api/v1/auth/login?db=YOUR_DATABASE" \
+curl -X POST "http://localhost:8069/api/v1/auth/login" \
   -H "Content-Type: application/json" \
+  -H "X-Odoo-Database: YOUR_DATABASE" \
   -d "{\"login\":\"admin\",\"password\":\"YOUR_PASSWORD\"}"
 ```
 
@@ -93,17 +110,19 @@ For production integrations:
 ```bash
 ./odoo-bin -c /path/to/odoo.conf -d YOUR_TEST_DB \
   --test-enable --stop-after-init \
-  -i odoo_rest_api_demo \
-  --test-tags odoo_rest_api_demo
+  -i odoo_rest_api_starter \
+  --test-tags odoo_rest_api_starter
 ```
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
+| HTML `404 Not Found` on `/api/v1/...` | Multi-DB without `X-Odoo-Database`, or module not loaded server-wide yet | Send header `X-Odoo-Database: YOUR_DB`, add module to `server_wide_modules`, restart Odoo |
 | Module not listed in Apps | Wrong `addons_path` / list not updated | Fix path, restart, Update Apps List |
-| `404` on `/api/v1/...` | Module not installed or server not restarted | Install module, restart Odoo |
-| `Authentication failed` / no DB | Multi-DB without `db` param | Append `?db=YOUR_DATABASE` |
+| `404` with header set | Module not installed on that database | Install the module on the selected DB, restart |
+| Header ignored / wrong DB | Typo in header name or dbfilter rejects the name | Use exact header `X-Odoo-Database` and a valid DB name |
+| `401 Invalid login or password` | Wrong credentials | Use the real admin password for that database |
 | `401 Invalid or inactive Bearer token` | Wrong / archived token | Login again or reactivate token |
 | ACL errors creating orders | API user lacks Sales rights | Grant Sales / appropriate groups |
 
@@ -111,4 +130,4 @@ For production integrations:
 
 - Read the full contract in **[API.md](API.md)**
 - Import the Postman collection from `postman/`
-- Replace screenshots in `screenshots/` before publishing your fork
+- Explore the architecture and extend the service layer for your domain

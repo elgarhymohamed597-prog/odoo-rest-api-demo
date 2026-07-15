@@ -87,10 +87,10 @@
         </field>
     </record>
 
-    <!-- Menu: Settings → Technical → REST API Demo -->
+    <!-- Menu: Settings → Technical → REST API Starter -->
     <menuitem
         id="menu_api_demo_root"
-        name="REST API Demo"
+        name="REST API Starter"
         parent="base.menu_custom"
         sequence="90"
         groups="base.group_system"

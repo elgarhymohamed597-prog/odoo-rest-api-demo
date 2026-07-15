@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving **odoo_rest_api_demo**.
+Thanks for your interest in improving **odoo_rest_api_starter**.
 
 ## Development setup
 

@@ -1,18 +1,18 @@
-{
+﻿{
   "info": {
-    "_postman_id": "a8f3c2e1-9d4b-4f6a-8c1e-odoo-rest-api-demo",
-    "name": "Odoo REST API Demo",
-    "description": "Collection for odoo_rest_api_demo (Odoo Community 18).\n\n1. Set `base_url` and `db`.\n2. Run **Auth / Login** — the `token` variable is set automatically.\n3. Run the authenticated requests.",
+    "_postman_id": "a8f3c2e1-9d4b-4f6a-8c1e-odoo-rest-api-starter",
+    "name": "Odoo REST API Starter Kit",
+    "description": "Collection for odoo_rest_api_starter (Odoo Community 18).\n\n1. Set `base_url` and `db`.\n2. Every request sends header `X-Odoo-Database: {{db}}`.\n3. Run **Auth / Login** — the `token` variable is set automatically.\n4. Run the authenticated requests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "base_url",
-      "value": "http://localhost:8069"
+      "value": "http://localhost:8018"
     },
     {
       "key": "db",
-      "value": "odoo18"
+      "value": "ligisty_comunity"
     },
     {
       "key": "token",
@@ -59,6 +59,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "body": {
@@ -66,15 +70,9 @@
               "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"admin\"\n}"
             },
             "url": {
-              "raw": "{{base_url}}/api/v1/auth/login?db={{db}}",
+              "raw": "{{base_url}}/api/v1/auth/login",
               "host": ["{{base_url}}"],
-              "path": ["api", "v1", "auth", "login"],
-              "query": [
-                {
-                  "key": "db",
-                  "value": "{{db}}"
-                }
-              ]
+              "path": ["api", "v1", "auth", "login"]
             },
             "description": "Authenticate and store the Bearer token in the collection variable `token`."
           }
@@ -87,6 +85,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "body": {
@@ -94,15 +96,9 @@
               "raw": "{}"
             },
             "url": {
-              "raw": "{{base_url}}/api/v1/auth/login?db={{db}}",
+              "raw": "{{base_url}}/api/v1/auth/login",
               "host": ["{{base_url}}"],
-              "path": ["api", "v1", "auth", "login"],
-              "query": [
-                {
-                  "key": "db",
-                  "value": "{{db}}"
-                }
-              ]
+              "path": ["api", "v1", "auth", "login"]
             }
           }
         }
@@ -119,14 +115,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/products?db={{db}}&limit=20&offset=0",
+              "raw": "{{base_url}}/api/v1/products?limit=20&offset=0",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "products"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "limit", "value": "20"},
                 {"key": "offset", "value": "0"}
               ]
@@ -141,14 +140,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/products?db={{db}}&search=desk",
+              "raw": "{{base_url}}/api/v1/products?search=desk",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "products"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "search", "value": "desk"}
               ]
             }
@@ -158,14 +160,16 @@
           "name": "List products — no token (expect 401)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/v1/products?db={{db}}",
+              "raw": "{{base_url}}/api/v1/products",
               "host": ["{{base_url}}"],
-              "path": ["api", "v1", "products"],
-              "query": [
-                {"key": "db", "value": "{{db}}"}
-              ]
+              "path": ["api", "v1", "products"]
             }
           }
         }
@@ -182,14 +186,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/customers?db={{db}}&limit=20",
+              "raw": "{{base_url}}/api/v1/customers?limit=20",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "customers"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "limit", "value": "20"}
               ]
             }
@@ -203,14 +210,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/customers?db={{db}}&search=azure",
+              "raw": "{{base_url}}/api/v1/customers?search=azure",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "customers"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "search", "value": "azure"}
               ]
             }
@@ -229,14 +239,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/orders?db={{db}}&limit=20",
+              "raw": "{{base_url}}/api/v1/orders?limit=20",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "orders"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "limit", "value": "20"}
               ]
             }
@@ -250,14 +263,17 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/v1/orders?db={{db}}&state=draft",
+              "raw": "{{base_url}}/api/v1/orders?state=draft",
               "host": ["{{base_url}}"],
               "path": ["api", "v1", "orders"],
               "query": [
-                {"key": "db", "value": "{{db}}"},
                 {"key": "state", "value": "draft"}
               ]
             }
@@ -275,19 +291,20 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Odoo-Database",
+                "value": "{{db}}"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"partner_id\": {{partner_id}},\n  \"order_lines\": [\n    {\n      \"product_id\": {{product_id}},\n      \"product_uom_qty\": 2,\n      \"price_unit\": 100.0\n    }\n  ],\n  \"note\": \"Created via Postman — odoo_rest_api_demo\"\n}"
+              "raw": "{\n  \"partner_id\": {{partner_id}},\n  \"order_lines\": [\n    {\n      \"product_id\": {{product_id}},\n      \"product_uom_qty\": 2,\n      \"price_unit\": 100.0\n    }\n  ],\n  \"note\": \"Created via Postman — odoo_rest_api_starter\"\n}"
             },
             "url": {
-              "raw": "{{base_url}}/api/v1/orders?db={{db}}",
+              "raw": "{{base_url}}/api/v1/orders",
               "host": ["{{base_url}}"],
-              "path": ["api", "v1", "orders"],
-              "query": [
-                {"key": "db", "value": "{{db}}"}
-              ]
+              "path": ["api", "v1", "orders"]
             },
             "description": "Update collection variables `partner_id` and `product_id` to valid IDs from your database."
           }

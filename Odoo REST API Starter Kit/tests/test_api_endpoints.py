@@ -7,27 +7,30 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase
 
 
-@tagged("post_install", "-at_install", "odoo_rest_api_demo")
+@tagged("post_install", "-at_install", "odoo_rest_api_starter")
 class TestApiEndpoints(HttpCase):
     """Exercise login and authenticated product listing."""
 
-    def _json_url(self, path: str) -> str:
-        return f"{path}?db={self.env.cr.dbname}"
+    def _db_headers(self, extra: dict | None = None) -> dict:
+        headers = {"X-Odoo-Database": self.env.cr.dbname}
+        if extra:
+            headers.update(extra)
+        return headers
 
     def _post_json(self, path: str, payload: dict, headers: dict | None = None):
-        hdrs = {"Content-Type": "application/json"}
+        hdrs = self._db_headers({"Content-Type": "application/json"})
         if headers:
             hdrs.update(headers)
         return self.url_open(
-            self._json_url(path),
+            path,
             data=json.dumps(payload),
             headers=hdrs,
         )
 
     def _get_json(self, path: str, headers: dict | None = None):
         return self.url_open(
-            self._json_url(path),
-            headers=headers or {},
+            path,
+            headers=self._db_headers(headers),
         )
 
     def test_login_validation_error(self):

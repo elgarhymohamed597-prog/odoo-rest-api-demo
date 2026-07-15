@@ -38,11 +38,14 @@ Obtain a token from `POST /api/v1/auth/login`.
 
 ### Database selection
 
-With multiple databases, append:
+With multiple databases, send the database name in a request header:
 
-```text
-?db=YOUR_DATABASE
+```http
+X-Odoo-Database: YOUR_DATABASE
 ```
+
+> Tip: add this module to `server_wide_modules` in `odoo.conf` so the header
+> is honoured from the first request after server start (see INSTALL.md).
 
 ### Content type
 
@@ -324,17 +327,20 @@ Create a **draft** sales order.
 
 ```bash
 # Login
-TOKEN=$(curl -s -X POST "http://localhost:8069/api/v1/auth/login?db=odoo18" \
+TOKEN=$(curl -s -X POST "http://localhost:8069/api/v1/auth/login" \
   -H "Content-Type: application/json" \
+  -H "X-Odoo-Database: odoo18" \
   -d '{"login":"admin","password":"admin"}' | jq -r '.data.token')
 
 # Products
-curl "http://localhost:8069/api/v1/products?db=odoo18&limit=10" \
-  -H "Authorization: Bearer $TOKEN"
+curl "http://localhost:8069/api/v1/products?limit=10" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "X-Odoo-Database: odoo18"
 
 # Create order
-curl -X POST "http://localhost:8069/api/v1/orders?db=odoo18" \
+curl -X POST "http://localhost:8069/api/v1/orders" \
   -H "Authorization: Bearer $TOKEN" \
+  -H "X-Odoo-Database: odoo18" \
   -H "Content-Type: application/json" \
   -d '{"partner_id":7,"order_lines":[{"product_id":12,"product_uom_qty":1}]}'
 ```

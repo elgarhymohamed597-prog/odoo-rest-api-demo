@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Odoo REST API Demo",
+    "name": "Odoo REST API Starter Kit",
     "version": "18.0.1.0.0",
     "category": "Technical",
-    "summary": "Production-ready REST API layer with Bearer Token authentication for Odoo 18",
+    "summary": "Production-ready REST API starter with Bearer Token authentication for Odoo 18",
     "description": """
-Odoo REST API Demo
-==================
+Odoo REST API Starter Kit
+=========================
 
-A professional, portfolio-ready REST API module for Odoo Community 18.
+A production-ready REST API starter for Odoo Community 18.
 
 Features
 --------
@@ -26,12 +26,12 @@ Endpoints
 * ``GET  /api/v1/orders``    — List sales orders
 * ``POST /api/v1/orders``    — Create a sales order
 
-This module is intended as a reference implementation and starting point
-for custom Odoo integrations (mobile apps, storefronts, middleware, etc.).
+Use this module as a starting point for custom Odoo integrations
+(mobile apps, storefronts, middleware, and business platforms).
     """,
-    "author": "Elgar",
-    "website": "https://github.com/elgar/odoo_rest_api_demo",
-    "maintainers": ["elgar"],
+    "author": "Mohamed Ramah",
+    "website": "https://github.com/elgarhymohamed597-prog/odoo-rest-api-starter",
+    "maintainers": ["elgarhymohamed597-prog"],
     # Project is MIT-licensed (see LICENSE). Odoo stores this as the
     # closest built-in selection value (MIT is not a native option).
     "license": "Other OSI approved licence",
@@ -52,6 +52,7 @@ for custom Odoo integrations (mobile apps, storefronts, middleware, etc.).
         "static/description/banner.png",
         "screenshots/01_login.png",
         "screenshots/02_products.png",
+        "screenshots/04_orders.png",
         "screenshots/03_token_backend.png",
     ],
     "external_dependencies": {

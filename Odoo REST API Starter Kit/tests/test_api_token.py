@@ -5,7 +5,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
-@tagged("post_install", "-at_install", "odoo_rest_api_demo")
+@tagged("post_install", "-at_install", "odoo_rest_api_starter")
 class TestApiDemoToken(TransactionCase):
     """Verify token generation and lookup helpers."""
 
